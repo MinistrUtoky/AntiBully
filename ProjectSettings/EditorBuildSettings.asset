@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_App/Scenes/App_MAIN.Game.unity
+    guid: 5ebbf5bb328e0d24f9a0706d53cbffaa
+  - enabled: 1
+    path: Assets/_Tetris/Scenes/Tetris_MAIN.Game.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/_Alchemy/Scenes/Alchemy_MAIN.Game.unity
+    guid: c3d2561401f904942b59dee1f2faa209
+  - enabled: 1
+    path: Assets/_Reagents/Scenes/Reagents_MAIN.Game.unity
+    guid: 6c9ace4d421129f43b7e5a6df5687aa6
+  - enabled: 1
+    path: Assets/_Drones/Scenes/Drones_MAIN.Game.unity
+    guid: 42ae3d8b05f4433409186fcf46f2c293
+  - enabled: 1
+    path: Assets/_Wires/Scenes/Wires_MAIN.Game.unity
+    guid: f27096cccbec1b94c8274c56af086dec
+  - enabled: 1
+    path: Assets/_Terminal/Scenes/Terminal_MAIN.Game.unity
+    guid: 047e261bc4ad5344ea64b6e018dd3380
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_UseUCBPForAssetBundles: 0
