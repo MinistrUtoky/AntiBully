@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87ffed85924240f4e97682de874e758c, type: 3}
+  m_Name: Level Hard
+  m_EditorClassIdentifier: Assembly-CSharp::LevelScriptable
+  boardWidth: 10
+  boardHeight: 10
+  cellSize: 105
+  emptyCellColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  filledCellColor: {r: 0, g: 1, b: 0.86256146, a: 1}
+  pointsPerBlock: 1
+  lineClearPoints: 0a0000001e0000003c0000006400000096000000
+  lineClearMultipliers:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  shapesPerSet: 3
+  simpleShapeChance: 0.4
+  mediumShapeChance: 0.4
+  complexShapeChance: 0.2
+  guaranteedLineEveryNSets: 3
+  marathonLineTargets: 50
+  marathonShapeLimit: 100

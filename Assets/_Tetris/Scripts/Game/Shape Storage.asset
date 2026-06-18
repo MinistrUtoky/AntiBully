@@ -1,0 +1,283 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64053e69e40fd394cb27de3b60615ce9, type: 3}
+  m_Name: Shape Storage
+  m_EditorClassIdentifier: Assembly-CSharp::ShapeStorageScriptable
+  allShapes:
+  - shapeName: Single
+    width: 1
+    height: 1
+    blockCount: 1
+    grid:
+    - {x: 0, y: 0}
+    category: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    isLine: 0
+  - shapeName: Line2H
+    width: 2
+    height: 1
+    blockCount: 2
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line3H
+    width: 3
+    height: 1
+    blockCount: 3
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line4H
+    width: 4
+    height: 1
+    blockCount: 4
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 3, y: 0}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line5H
+    width: 5
+    height: 1
+    blockCount: 5
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 3, y: 0}
+    - {x: 4, y: 0}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line2V
+    width: 1
+    height: 2
+    blockCount: 2
+    grid:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line3V
+    width: 1
+    height: 3
+    blockCount: 3
+    grid:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line4V
+    width: 1
+    height: 4
+    blockCount: 4
+    grid:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 0, y: 3}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Line5V
+    width: 1
+    height: 5
+    blockCount: 5
+    grid:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 0, y: 3}
+    - {x: 0, y: 4}
+    category: 1
+    color: {r: 1, g: 0.5, b: 0.5, a: 1}
+    isLine: 1
+  - shapeName: Square2x2
+    width: 2
+    height: 2
+    blockCount: 4
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    category: 2
+    color: {r: 0.5, g: 1, b: 0.5, a: 1}
+    isLine: 0
+  - shapeName: Square3x3
+    width: 3
+    height: 3
+    blockCount: 9
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    category: 2
+    color: {r: 0.5, g: 1, b: 0.5, a: 1}
+    isLine: 0
+  - shapeName: MediumL
+    width: 3
+    height: 3
+    blockCount: 5
+    grid:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    category: 3
+    color: {r: 0.5, g: 0.5, b: 1, a: 1}
+    isLine: 0
+  - shapeName: BigL
+    width: 3
+    height: 3
+    blockCount: 7
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    category: 3
+    color: {r: 0.5, g: 0.5, b: 1, a: 1}
+    isLine: 0
+  - shapeName: SmallT
+    width: 3
+    height: 2
+    blockCount: 4
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 1, y: 1}
+    category: 4
+    color: {r: 1, g: 1, b: 0.5, a: 1}
+    isLine: 0
+  - shapeName: MediumT
+    width: 3
+    height: 3
+    blockCount: 5
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    category: 4
+    color: {r: 1, g: 1, b: 0.5, a: 1}
+    isLine: 0
+  - shapeName: SmallS
+    width: 3
+    height: 2
+    blockCount: 4
+    grid:
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    category: 5
+    color: {r: 1, g: 0.5, b: 1, a: 1}
+    isLine: 0
+  - shapeName: Corner2x2
+    width: 2
+    height: 2
+    blockCount: 3
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    category: 6
+    color: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+    isLine: 0
+  - shapeName: Plus3x3
+    width: 3
+    height: 3
+    blockCount: 5
+    grid:
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    - {x: 1, y: 2}
+    category: 7
+    color: {r: 1, g: 0.8, b: 0.2, a: 1}
+    isLine: 0
+  - shapeName: SmallL
+    width: 2
+    height: 2
+    blockCount: 3
+    grid:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    category: 3
+    color: {r: 0.5, g: 0.5, b: 1, a: 1}
+    isLine: 0
+  - shapeName: SmallZ
+    width: 3
+    height: 2
+    blockCount: 4
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    category: 5
+    color: {r: 1, g: 0.5, b: 1, a: 1}
+    isLine: 0
+  - shapeName: MediumS
+    width: 3
+    height: 3
+    blockCount: 5
+    grid:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    category: 5
+    color: {r: 0.13883947, g: 0.15031151, b: 0.754717, a: 1}
+    isLine: 0
+  - shapeName: MediumZ
+    width: 3
+    height: 3
+    blockCount: 5
+    grid:
+    - {x: 2, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    - {x: 0, y: 2}
+    category: 5
+    color: {r: 0.7529412, g: 0.13725488, b: 0.49091887, a: 1}
+    isLine: 0
