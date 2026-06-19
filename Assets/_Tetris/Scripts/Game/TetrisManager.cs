@@ -29,26 +29,18 @@ public class TetrisManager : Singleton<TetrisManager>
     [SerializeField] private LevelScriptable config;
     [SerializeField] private ScoreManager scoreManager;
 
+    private bool isProcessingPlacement = false;
+
     public GameState CurrentState { get; private set; } = GameState.MainMenu;
     public GameMode CurrentMode { get; private set; } = GameMode.Classic;
     public Board Board => board;
     public LevelScriptable Config => config;
     public ScoreManager ScoreManager => scoreManager;
 
-    private void Start()
-    {
-        ChangeState(GameState.MainMenu);
-    }
-    private void OnEnable()
-    {
-        InputController.OnShapePlaced += PlaceShape;
-    }
-
-    private void OnDisable()
-    {
-        InputController.OnShapePlaced -= PlaceShape;
-    }
-
+    private void Start() => ChangeState(GameState.MainMenu);    
+    private void OnEnable() => InputController.OnShapePlaced += PlaceShape;
+    private void OnDisable() => InputController.OnShapePlaced -= PlaceShape;
+    
     public void StartGame(GameMode mode)
     {
         CurrentMode = mode;
@@ -83,16 +75,12 @@ public class TetrisManager : Singleton<TetrisManager>
         }
     }
 
-    public void EndGame()
-    {
-        ChangeState(GameState.GameOver);
-    }
-
+    
     public void PlaceShape(Shape shape, Vector2Int position)
     {
-        print("Trying to place shape");
-        if (CurrentState != GameState.Playing) return;
-        print("Placing shape");
+        if (CurrentState != GameState.Playing || isProcessingPlacement) return; 
+
+        isProcessingPlacement = true;
         board.PlaceShape(shape, position);
         scoreManager.AddPlacementScore(shape.BlockCount);
         StartCoroutine(ProcessAfterPlacement(shape));
@@ -100,39 +88,38 @@ public class TetrisManager : Singleton<TetrisManager>
 
     private IEnumerator ProcessAfterPlacement(Shape shape)
     {
-        yield return new WaitForSeconds(0.1f);
-
+        yield return null;
+        //yield return new WaitForSecondsRealtime(0.1f);
+        if (CurrentState != GameState.Playing)
+        {
+            isProcessingPlacement = false;
+            yield break;
+        }
         int clearedLines = board.CheckAndClearLines();
         if (clearedLines > 0)
         {
             scoreManager.AddLineClearScore(clearedLines);
-            yield return new WaitForSeconds(0.3f);
+            //yield return new WaitForSecondsRealtime(0.3f);
+            if (CurrentState != GameState.Playing)
+            {
+                isProcessingPlacement = false;
+                yield break;
+            }
         }
-
         shapePanel.RemoveShape(shape);
-
-        if (shapePanel.HasAvailableShapes())
-        {
-            CheckGameOver();
-        }
-        else
-        {
+        if (!shapePanel.HasAvailableShapes())
             GenerateNewShapes();
-            CheckGameOver();
-        }
+        CheckGameOver();
+        isProcessingPlacement = false;
     }
 
-    private void GenerateNewShapes()
-    {
-        Shape[] shapes = shapeGenerator.GenerateShapes(config.shapesPerSet);
-        shapePanel.SetShapes(shapes);
-    }
+    private void GenerateNewShapes() =>
+        shapePanel.SetShapes(shapeGenerator.GenerateShapes(config.shapesPerSet));   
 
     private void CheckGameOver()
     {
         Shape[] availableShapes = shapePanel.GetAvailableShapes();
         bool canPlaceAny = false;
-
         foreach (var shape in availableShapes)
         {
             if (shape == null) continue;
@@ -142,11 +129,8 @@ public class TetrisManager : Singleton<TetrisManager>
                 break;
             }
         }
-
-        if (!canPlaceAny)
-        {
-            EndGame();
-        }
+        if (!canPlaceAny) 
+            ChangeState(GameState.GameOver);
     }
 
     public void ChangeState(GameState newState)

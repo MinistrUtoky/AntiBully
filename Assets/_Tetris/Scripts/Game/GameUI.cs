@@ -6,13 +6,13 @@ public class GameUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private Button pauseButton;
-
-    private void OnEnable()
-    {
+    
+    private void Start()
+    {      
+        ScoreManager.OnScoreChanged -= UpdateScore;
         ScoreManager.OnScoreChanged += UpdateScore;
-        UpdateScore(0);
+        UpdateScore(0); 
+        pauseButton.onClick.AddListener(() => TetrisManager.Instance.PauseGame());
     }
-    private void OnDisable() => ScoreManager.OnScoreChanged -= UpdateScore;
-    private void Start() => pauseButton.onClick.AddListener(() => TetrisManager.Instance.PauseGame());
-    private void UpdateScore(int score) => scoreText.text = score.ToString();    
+    private void UpdateScore(int score) => scoreText.text = $"{score}";    
 }

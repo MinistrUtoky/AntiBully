@@ -4,13 +4,12 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RectTransform))]
 public class BoardCell : MonoBehaviour
 {
-    public Vector2Int GridPosition { get; private set; }
-    public bool IsOccupied { get; private set; }
-
     [SerializeField] private Image cellImage;
     private Color defaultColor;
     private Color occupiedColor;
 
+    public Vector2Int GridPosition { get; private set; }
+    public bool IsOccupied { get; private set; }
     public RectTransform RectTransform => GetComponent<RectTransform>();
 
     public void Initialize(Vector2Int pos, Color emptyCol, Color filledCol)

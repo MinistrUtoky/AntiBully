@@ -1,3 +1,6 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ShapeSpawner : MonoBehaviour
@@ -8,39 +11,41 @@ public class ShapeSpawner : MonoBehaviour
 
     private int setsSinceLastLine = 0;
 
-    public void Reset()
-    {
-        setsSinceLastLine = 0;
-    }
-
+    public void Reset() => setsSinceLastLine = 0;
     public Shape[] GenerateShapes(int count)
     {
         Shape[] shapes = new Shape[count];
-        bool includeGuaranteedLine = (setsSinceLastLine >= config.guaranteedLineEveryNSets);
-
+        bool includeGuaranteedLine = setsSinceLastLine >= config.guaranteedLineEveryNSets,
+            lineGenerated = false; 
         for (int i = 0; i < count; i++)
         {
             ShapeData data = SelectRandomShape(includeGuaranteedLine && i == 0);
             shapes[i] = CreateShapeInstance(data);
-
             if (data.isLine)
+            {
                 includeGuaranteedLine = false;
+                lineGenerated = true;
+            }
+            else if (data.isLine)
+                lineGenerated = true;
         }
-
-        if (!includeGuaranteedLine)
-            setsSinceLastLine++;
-        else
+        if (lineGenerated)
             setsSinceLastLine = 0;
-
+        else
+            setsSinceLastLine++;
         return shapes;
     }
-
     private ShapeData SelectRandomShape(bool forceLine)
     {
         if (forceLine)
         {
-            var lineShapes = shapeStorage.GetLineShapes();
-            return lineShapes[Random.Range(0, lineShapes.Count)];
+            IEnumerable<ShapeData> lineShapes = shapeStorage.LineShapes;
+            if (lineShapes != null && lineShapes.Count() > 0)
+                return lineShapes.ElementAt(Random.Range(0, lineShapes.Count()));
+            ShapeData anyLine = shapeStorage.allShapes.Find(s => s.isLine);
+            if (anyLine != null)
+                return anyLine;
+            return shapeStorage.allShapes[Random.Range(0, shapeStorage.allShapes.Count)];
         }
         float roll = Random.value;
         if (roll < config.simpleShapeChance) return GetRandomByBlockCount(1, 3);
@@ -63,7 +68,7 @@ public class ShapeSpawner : MonoBehaviour
         GameObject obj = Instantiate(shapeBase);
         obj.name = $"Shape_{data.shapeName}";
         Shape shape = obj.GetComponent<Shape>();
-        shape.Initialize(data);
+        shape.Initialize(data, TetrisManager.Instance.Board.CellSizePx);
         return shape;
     }
 }

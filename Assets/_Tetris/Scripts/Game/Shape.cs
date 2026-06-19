@@ -6,18 +6,16 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RectTransform))]
 public class Shape : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    public ShapeData Data { get; private set; }
-    public int BlockCount => Data.blockCount;
-
-    private List<Vector2Int> currentBlocks = new List<Vector2Int>();
-    private List<Image> blockImages = new List<Image>();
-
     [SerializeField] private Sprite blockSprite;
     [SerializeField] private InputController dragController;
-    public RectTransform RectTransform => GetComponent<RectTransform>();
 
-    public List<Vector2Int> CurrentBlocks => currentBlocks;
-    public Color Color => Data.color;
+    private ShapeData _data;
+    private List<Vector2Int> currentBlocks = new ();
+    private List<Image> blockImages = new ();
+    public int BlockCount => _data.blockCount;
+    public RectTransform RectTransform => GetComponent<RectTransform>();
+    public IEnumerable<Vector2Int> CurrentBlocks => currentBlocks;
+    public Color Color => _data.color;
 
     private void Awake()
     {
@@ -39,64 +37,49 @@ public class Shape : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHan
         if (dragController != null)
             dragController.OnEndDrag(eventData);
     }
-    public void Initialize(ShapeData data)
+
+    public void Initialize(ShapeData data, float cellSize)
     {
-        Data = data;
+        _data = data;
         currentBlocks = data.GetNormalizedBlocks();
-        BuildVisuals();
+        BuildVisuals(cellSize);
     }
 
-    private void BuildVisuals()
+    private void BuildVisuals(float cellSize)
     {
         foreach (var img in blockImages)
             if (img != null) Destroy(img.gameObject);
         blockImages.Clear();
 
-        float centerX = 0f, centerY = 0f;
-        foreach (var b in currentBlocks) { centerX += b.x; centerY += b.y; }
-        centerX /= currentBlocks.Count;
-        centerY /= currentBlocks.Count;
-
-        foreach (var pos in currentBlocks)
-        {
-            GameObject go = new GameObject($"Block_{pos.x}_{pos.y}", typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(transform, false);
-
-            RectTransform rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.5f, 0.5f);
-            rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(RectTransform.rect.width, RectTransform.rect.height);
-            rt.anchoredPosition = new Vector2(
-                (pos.x - centerX) * RectTransform.rect.width * 1.085f * 8f / dragController.CellWidth,
-                (pos.y - centerY) * RectTransform.rect.height * 1.085f * 8f / dragController.CellHeight
-            );
-
-            Image img = go.GetComponent<Image>();
-            img.sprite = blockSprite;
-            img.color = Data.color;
-            blockImages.Add(img);
-        }
-    }
-    public void Rotate()
-    {
-        List<Vector2Int> rotated = new List<Vector2Int>(currentBlocks.Count);
+        if (cellSize <= 0) return;
+        float minX = float.MaxValue, minY = float.MaxValue;
+        float maxX = float.MinValue, maxY = float.MinValue;
         foreach (var b in currentBlocks)
-            rotated.Add(new Vector2Int(b.y, -b.x));
-
-        int minX = int.MaxValue, minY = int.MaxValue;
-        foreach (var b in rotated)
         {
             if (b.x < minX) minX = b.x;
             if (b.y < minY) minY = b.y;
+            if (b.x > maxX) maxX = b.x;
+            if (b.y > maxY) maxY = b.y;
         }
-        for (int i = 0; i < rotated.Count; i++)
-            rotated[i] = new Vector2Int(rotated[i].x - minX, rotated[i].y - minY);
+        float pivotX = (minX + maxX) * 0.5f;
+        float pivotY = (minY + maxY) * 0.5f;
 
-        currentBlocks = rotated;
-        BuildVisuals();
+        float spacingFactor = 1.085f;
+        foreach (var pos in currentBlocks)
+        {
+            var go = new GameObject("Block", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(transform, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 0);
+            rt.pivot = new Vector2(0, 0);
+            rt.sizeDelta = new Vector2(cellSize, cellSize);
+            rt.anchoredPosition = new Vector2((pos.x - pivotX) * cellSize * spacingFactor, (pos.y - pivotY) * cellSize * spacingFactor);
+            var img = go.GetComponent<Image>();
+            img.sprite = blockSprite;
+            img.color = _data.color;
+            blockImages.Add(img);
+        }
     }
-
     public void SetAlpha(float alpha)
     {
         foreach (var img in blockImages)
@@ -106,26 +89,17 @@ public class Shape : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHan
             img.color = c;
         }
     }
-
-    public void SetBlockSize(float pxSize)
+    public Vector2 GetCenterOffset()
     {
-        float centerX = 0f, centerY = 0f;
-        foreach (var b in currentBlocks) { centerX += b.x; centerY += b.y; }
-        centerX /= currentBlocks.Count;
-        centerY /= currentBlocks.Count;
-        for (int i = 0; i < blockImages.Count; i++)
+        float minX = float.MaxValue, minY = float.MaxValue,
+              maxX = float.MinValue, maxY = float.MinValue;
+        foreach (var b in currentBlocks)
         {
-            RectTransform rt = blockImages[i].rectTransform;
-            rt.sizeDelta = new Vector2(pxSize, pxSize);
+            if (b.x < minX) minX = b.x;
+            if (b.y < minY) minY = b.y;
+            if (b.x > maxX) maxX = b.x;
+            if (b.y > maxY) maxY = b.y;
         }
-        BuildVisuals();
-        foreach (var img in blockImages)
-        {
-            RectTransform rt = img.rectTransform;
-            Vector2 pos = rt.anchoredPosition;
-            float scale = pxSize / 40f; 
-            rt.sizeDelta = new Vector2(pxSize, pxSize);
-            rt.anchoredPosition = pos * (pxSize / 40f);
-        }
+        return new Vector2((minX + maxX) / 2f, (minY + maxY) / 2f);
     }
 }
