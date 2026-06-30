@@ -10,9 +10,12 @@ public class Board : MonoBehaviour
 
     private BoardCell[,] cells;
     private float cellSizePx;
+    private Vector2 cellShift;
     private Camera uiCamera;
+    private bool _isHardmode = false;
 
     public float CellSizePx => cellSizePx;
+    public Vector2 CellShift => cellShift;
     public RectTransform RectTransform => boardRect.GetComponent<RectTransform>();
     public Camera UICamera => uiCamera;
 
@@ -23,10 +26,13 @@ public class Board : MonoBehaviour
 
     public void Initialize()
     {
+        if (_isHardmode) { config.boardWidth = 10; config.boardHeight = 10; }
+        else { config.boardWidth = 8; config.boardHeight = 8; }
         foreach (Transform child in boardRect) Destroy(child.gameObject);
-        float maxDim = boardRect.rect.width;
-        cellSizePx = maxDim / config.boardWidth;
+        float minDim = Mathf.Min(boardRect.rect.width, boardRect.rect.height);
+        cellSizePx = minDim / config.boardWidth;
         cells = new BoardCell[config.boardWidth, config.boardHeight];
+        cellShift = new Vector2((boardRect.rect.width - minDim) / 2f, (boardRect.rect.height - minDim) / 2f);
         for (int x = 0; x < config.boardWidth; x++)
             for (int y = 0; y < config.boardHeight; y++)
             {
@@ -36,15 +42,15 @@ public class Board : MonoBehaviour
                 rt.anchorMax = new Vector2(0, 0);
                 rt.pivot = new Vector2(0, 0);
                 rt.sizeDelta = new Vector2(CellSizePx * 0.92f, CellSizePx * 0.92f);
-                rt.anchoredPosition = new Vector2(x * CellSizePx, y * CellSizePx);
-                cell.Initialize(new Vector2Int(x, y), config.emptyCellColor, config.filledCellColor);
+                rt.anchoredPosition = new Vector2(x * CellSizePx + cellShift.x, y * CellSizePx + cellShift.y);
+                cell.Initialize(new Vector2Int(x, y), config.emptyCellColor);
                 cells[x, y] = cell;
             }
     }
 
     public bool CanPlace(Shape shape, Vector2Int gridPos)
     {
-        foreach (var offset in shape.CurrentBlocks)
+        foreach (Vector2Int offset in shape.CurrentBlocks)
         {
             int x = gridPos.x + offset.x;
             int y = gridPos.y + offset.y;
@@ -58,16 +64,26 @@ public class Board : MonoBehaviour
 
     public bool CanPlaceAnywhere(Shape shape)
     {
+        int baseRotationStage = shape.RotationStage;
         for (int x = 0; x < config.boardWidth; x++)
             for (int y = 0; y < config.boardHeight; y++)
-                if (CanPlace(shape, new Vector2Int(x, y)))
-                    return true;
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (CanPlace(shape, new Vector2Int(x, y)))
+                    {
+                        shape.Rotate(baseRotationStage + 4 - shape.RotationStage);
+                        return true;
+                    }
+                    shape.Rotate();
+                }
+            }
         return false;
     }
 
     public void PlaceShape(Shape shape, Vector2Int gridPos)
     {
-        foreach (var offset in shape.CurrentBlocks)
+        foreach (Vector2Int offset in shape.CurrentBlocks)
             cells[gridPos.x + offset.x, gridPos.y + offset.y].Fill(shape.Color);
     }
 
@@ -103,4 +119,6 @@ public class Board : MonoBehaviour
             return cells[x, y];
         return null;
     }
+
+    public void SetHardmode(bool mode) { _isHardmode = mode; }
 }

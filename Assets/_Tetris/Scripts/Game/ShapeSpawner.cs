@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -28,6 +27,7 @@ public class ShapeSpawner : MonoBehaviour
             }
             else if (data.isLine)
                 lineGenerated = true;
+            shapes[i].Rotate(Random.Range(0, 4));
         }
         if (lineGenerated)
             setsSinceLastLine = 0;
@@ -51,15 +51,14 @@ public class ShapeSpawner : MonoBehaviour
         if (roll < config.simpleShapeChance) return GetRandomByBlockCount(1, 3);
         else if (roll < config.simpleShapeChance + config.mediumShapeChance)
             return GetRandomByBlockCount(4, 6);
-        else return GetRandomByBlockCount(7, 15);
+        else return GetRandomByBlockCount(7, config.boardWidth * config.boardHeight);
     }
 
     private ShapeData GetRandomByBlockCount(int min, int max)
     {
-        var filtered = shapeStorage.allShapes.FindAll(s => s.blockCount >= min && s.blockCount <= max);
+        List<ShapeData> filtered = shapeStorage.allShapes.FindAll(s => s.blockCount >= min && s.blockCount <= max);
         if (filtered.Count == 0)
             return shapeStorage.allShapes[Random.Range(0, shapeStorage.allShapes.Count)];
-
         return filtered[Random.Range(0, filtered.Count)];
     }
 

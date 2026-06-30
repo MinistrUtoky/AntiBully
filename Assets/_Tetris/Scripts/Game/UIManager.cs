@@ -8,20 +8,11 @@ public class UIManager : Singleton<UIManager>
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject gameOverPanel;
 
-    private void OnEnable()
-    {
-        TetrisManager.OnGameStateChanged += OnGameStateChanged;
-    }
-
-    private void OnDisable()
-    {
-        TetrisManager.OnGameStateChanged -= OnGameStateChanged;
-    }
-
+    private void Start() => TetrisManager.OnGameStateChanged += OnGameStateChanged;    
+    private void OnDestroy() => TetrisManager.OnGameStateChanged -= OnGameStateChanged;    
     private void OnGameStateChanged(GameState state)
     {
         HideAll();
-
         switch (state)
         {
             case GameState.MainMenu:
@@ -40,7 +31,6 @@ public class UIManager : Singleton<UIManager>
                 break;
         }
     }
-
     private void HideAll()
     {
         mainMenuPanel.SetActive(false);

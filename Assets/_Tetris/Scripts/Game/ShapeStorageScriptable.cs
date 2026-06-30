@@ -12,11 +12,10 @@ public class ShapeStorageScriptable : ScriptableObject
         if (allShapes.Count == 0)
             GenerateDefaultShapes();
     }
-
     private void AddShape(string name, ShapeData.Category cat, Color color,
                           bool isLine, params Vector2Int[] blockCoords)
     {
-        var data = new ShapeData
+        ShapeData data = new ShapeData
         {
             shapeName = name,
             category = cat,
@@ -25,7 +24,7 @@ public class ShapeStorageScriptable : ScriptableObject
             grid = new List<Vector2Int>(blockCoords)
         };
         int maxX = 0, maxY = 0;
-        foreach (var b in blockCoords)
+        foreach (Vector2Int b in blockCoords)
         {
             if (b.x > maxX) maxX = b.x;
             if (b.y > maxY) maxY = b.y;
@@ -40,7 +39,7 @@ public class ShapeStorageScriptable : ScriptableObject
     {
         allShapes.Clear();
         AddShape("Single", ShapeData.Category.Single, Color.white, false, new Vector2Int(0, 0));
-        var lineCol = new Color(1f, 0.5f, 0.5f);
+        Color lineCol = new Color(1f, 0.5f, 0.5f);
         AddShape("Line2H", ShapeData.Category.Line, lineCol, true,
             new Vector2Int(0, 0), new Vector2Int(1, 0));
         AddShape("Line3H", ShapeData.Category.Line, lineCol, true,
@@ -58,7 +57,7 @@ public class ShapeStorageScriptable : ScriptableObject
         AddShape("Line5V", ShapeData.Category.Line, lineCol, true,
             new Vector2Int(0, 0), new Vector2Int(0, 1), new Vector2Int(0, 2), new Vector2Int(0, 3), new Vector2Int(0, 4));
 
-        var sqCol = new Color(0.5f, 1f, 0.5f);
+        Color sqCol = new Color(0.5f, 1f, 0.5f);
         AddShape("Square2x2", ShapeData.Category.Square, sqCol, false,
             new Vector2Int(0, 0), new Vector2Int(1, 0),
             new Vector2Int(0, 1), new Vector2Int(1, 1));
@@ -67,7 +66,7 @@ public class ShapeStorageScriptable : ScriptableObject
             new Vector2Int(0, 1), new Vector2Int(1, 1), new Vector2Int(2, 1),
             new Vector2Int(0, 2), new Vector2Int(1, 2), new Vector2Int(2, 2));
 
-        var lCol = new Color(0.5f, 0.5f, 1f);
+        Color lCol = new Color(0.5f, 0.5f, 1f);
         AddShape("SmallL", ShapeData.Category.LShape, lCol, false,
             new Vector2Int(0, 0), new Vector2Int(0, 1), new Vector2Int(1, 1));
         AddShape("MediumL", ShapeData.Category.LShape, lCol, false,
@@ -78,7 +77,7 @@ public class ShapeStorageScriptable : ScriptableObject
             new Vector2Int(0, 1),
             new Vector2Int(0, 2), new Vector2Int(1, 2), new Vector2Int(2, 2));
 
-        var tCol = new Color(1f, 1f, 0.5f);
+        Color tCol = new Color(1f, 1f, 0.5f);
         AddShape("SmallT", ShapeData.Category.TShape, tCol, false,
             new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0),
             new Vector2Int(1, 1));
@@ -86,7 +85,7 @@ public class ShapeStorageScriptable : ScriptableObject
             new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0),
             new Vector2Int(1, 1), new Vector2Int(1, 2));
 
-        var szCol = new Color(1f, 0.5f, 1f);
+        Color szCol = new Color(1f, 0.5f, 1f);
         AddShape("SmallS", ShapeData.Category.SZShape, szCol, false,
             new Vector2Int(1, 0), new Vector2Int(2, 0),
             new Vector2Int(0, 1), new Vector2Int(1, 1));

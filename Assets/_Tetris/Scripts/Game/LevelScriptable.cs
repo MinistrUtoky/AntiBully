@@ -6,9 +6,7 @@ public class LevelScriptable : ScriptableObject
     [Header("Board Settings")]
     public int boardWidth = 8;
     public int boardHeight = 8;
-    public float cellSize = 1f;
     public Color emptyCellColor = new (0.15f, 0.15f, 0.15f);
-    public Color filledCellColor = new (0.9f, 0.6f, 0.2f);
 
     [Header("Scoring")]
     public int pointsPerBlock = 1;
@@ -22,7 +20,9 @@ public class LevelScriptable : ScriptableObject
     [Range(0f, 1f)] public float complexShapeChance = 0.2f;
     public int guaranteedLineEveryNSets = 3;
 
-    [Header("Game Modes")]
-    public int marathonLineTargets = 50;
+    [Header("Mararthon")]
+    public int marathonEasy = 25;
+    public int marathonMedium = 50;
+    public int marathonHard = 100;
     public int marathonShapeLimit = 100;
 }

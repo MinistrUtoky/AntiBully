@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShapePanel : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class ShapePanel : MonoBehaviour
     public void SetShapes(Shape[] shapes)
     {
         if (currentShapes != null)
-            foreach (var shape in currentShapes)
+            foreach (Shape shape in currentShapes)
                 if (shape != null)
                     Destroy(shape.gameObject);
         currentShapes = new Shape[shapeSlots.Length];
@@ -19,6 +20,8 @@ public class ShapePanel : MonoBehaviour
             currentShapes[i] = shapes[i];
             shapes[i].transform.SetParent(shapeSlots[i], false);
             shapes[i].transform.localPosition = Vector3.zero;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(shapeSlots[i] as RectTransform);
+            shapes[i].FitToSlot(shapeSlots[i] as RectTransform);
         }
         for (int i = count; i < shapes.Length; i++)
             Destroy(shapes[i].gameObject);
@@ -38,7 +41,7 @@ public class ShapePanel : MonoBehaviour
     public bool HasAvailableShapes()
     {
         if (currentShapes == null) return false;
-        foreach (var shape in currentShapes)
+        foreach (Shape shape in currentShapes)
             if (shape != null) return true;
         return false;
     }

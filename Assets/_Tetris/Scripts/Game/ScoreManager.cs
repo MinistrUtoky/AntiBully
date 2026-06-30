@@ -15,19 +15,17 @@ public class ScoreManager : MonoBehaviour
         OnScoreChanged?.Invoke(CurrentScore);
     }
 
-    public void AddPlacementScore(int blockCount)
+    public void AddNoLinePlacedScore(int blockCount)
     {
         CurrentScore += blockCount * config.pointsPerBlock;
         OnScoreChanged?.Invoke(CurrentScore);
     }
 
-    public void AddLineClearScore(int linesCleared)
+    public void AddLineClearScore(int linesCleared, int blockCount)
     {
         int index = Mathf.Clamp(linesCleared - 1, 0, config.lineClearPoints.Length - 1);
-        int points = config.lineClearPoints[index];
-        float multiplier = config.lineClearMultipliers[index];
-
-        CurrentScore += Mathf.RoundToInt(points * multiplier);
+        int points = config.lineClearPoints[index] + blockCount * config.pointsPerBlock;
+        CurrentScore += Mathf.RoundToInt(points * config.lineClearMultipliers[index]);
         OnScoreChanged?.Invoke(CurrentScore);
     }
 }

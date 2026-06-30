@@ -30,18 +30,15 @@ public class ShapeData
     public List<Vector2Int> GetNormalizedBlocks()
     {
         if (grid.Count == 0) return grid;
-
         int minX = int.MaxValue, minY = int.MaxValue;
-        foreach (var b in grid)
+        foreach (Vector2Int b in grid)
         {
             if (b.x < minX) minX = b.x;
             if (b.y < minY) minY = b.y;
         }
-
-        List<Vector2Int> normalized = new List<Vector2Int>(grid.Count);
-        foreach (var b in grid)
+        List<Vector2Int> normalized = new (grid.Count);
+        foreach (Vector2Int b in grid)
             normalized.Add(new Vector2Int(b.x - minX, b.y - minY));
-
         return normalized;
     }
 }

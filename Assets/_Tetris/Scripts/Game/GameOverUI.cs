@@ -4,6 +4,9 @@ using UnityEngine.UI;
 
 public class GameOverUI : MonoBehaviour
 {
+    [SerializeField] private Image newRecord;
+    [SerializeField] private Image succesfullyCollected;
+    [SerializeField] private Image failedToCollect;
     [SerializeField] private TMP_Text finalScoreText;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
@@ -11,11 +14,35 @@ public class GameOverUI : MonoBehaviour
 
     private void Start()
     {
-        ScoreManager.OnScoreChanged -= ResultScore;
-        ScoreManager.OnScoreChanged += ResultScore;
+        TetrisManager.OnGameover += OnFinish;
+
+        newRecord.gameObject.SetActive(false);
         restartButton.onClick.AddListener(() => TetrisManager.Instance.RestartGame());
         mainMenuButton.onClick.AddListener(() => TetrisManager.Instance.GoToMainMenu());
     }
+    private void OnDestroy()
+    {
+        TetrisManager.OnGameover -= OnFinish;
+    }
+    
+    private void OnFinish() 
+    { 
+        newRecord?.gameObject.SetActive(false);
+        succesfullyCollected?.gameObject.SetActive(false);
+        failedToCollect?.gameObject.SetActive(false);
 
-    private void ResultScore(int score) => finalScoreText.text = $"{_scoreWord}: {score}";    
+        SaveManager.TrySaveBestScore(TetrisManager.Instance.ScoreManager.CurrentScore);
+        finalScoreText.text = $"{_scoreWord}: {TetrisManager.Instance.ScoreManager.CurrentScore}";
+        if (TetrisManager.Instance.CurrentMode == TetrisManager.GameMode.Marathon)
+        {
+            if (TetrisManager.Instance.LinesLeft < 1)
+                succesfullyCollected?.gameObject.SetActive(true);
+            else
+                failedToCollect?.gameObject.SetActive(true);
+        }
+        else if (TetrisManager.Instance.ScoreManager.CurrentScore >= SaveManager.BestScore)
+        {
+            newRecord.gameObject.SetActive(true);
+        }
+    }
 }

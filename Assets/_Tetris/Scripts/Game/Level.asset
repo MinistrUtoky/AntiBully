@@ -14,9 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelScriptable
   boardWidth: 8
   boardHeight: 8
-  cellSize: 105
-  emptyCellColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
-  filledCellColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+  emptyCellColor: {r: 0.3301887, g: 0.3301887, b: 0.3301887, a: 1}
   pointsPerBlock: 1
   lineClearPoints: 0a0000001e0000003c0000006400000096000000
   lineClearMultipliers:
